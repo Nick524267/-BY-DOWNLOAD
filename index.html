@@ -14,6 +14,7 @@
     --accent:#5b8cff;
     --accent2:#7c5cff;
     --green:#3ddc97;
+    --red:#ff6b81;
     --border:#2a3150;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -49,13 +50,13 @@
   .apk-name{font-size:1.25rem;font-weight:600;margin-bottom:6px}
   .apk-meta{color:var(--muted);font-size:.95rem;margin-bottom:22px}
   .btn{
-    display:inline-flex;align-items:center;gap:10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
     background:linear-gradient(90deg,var(--accent),var(--accent2));
     color:#fff;text-decoration:none;padding:16px 34px;border-radius:12px;
     font-size:1.05rem;font-weight:600;transition:.2s;border:none;cursor:pointer;
     box-shadow:0 10px 30px rgba(91,140,255,.35);
   }
-  .btn:hover{transform:translateY(-2px);box-shadow:0 15px 40px rgba(91,140,255,.55)}
+  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 40px rgba(91,140,255,.55)}
   .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
   .btn svg{width:20px;height:20px}
   .badge{
@@ -99,20 +100,47 @@
   .notes li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
   .notes strong{color:var(--text)}
 
-  /* ===== ФОРМА ОТЗЫВА ===== */
-  .feedback-box{
-    background:linear-gradient(135deg,var(--card),var(--card2));
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:28px 24px;
-    max-width:620px;
+  /* ===== ОБНОВЛЁННАЯ ФОРМА ОТЗЫВА ===== */
+  .feedback-wrapper{
+    max-width:680px;
     margin:0 auto;
   }
+  .feedback-box{
+    position:relative;
+    background:linear-gradient(150deg, rgba(30,35,56,.95), rgba(23,27,46,.98));
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:32px 28px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .feedback-box::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    background:radial-gradient(500px 180px at 50% 0%, rgba(91,140,255,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .form-header{
+    position:relative;
+    margin-bottom:22px;
+  }
+  .form-header h3{
+    font-size:1.2rem;
+    margin-bottom:4px;
+    color:#fff;
+  }
+  .form-header p{
+    font-size:.9rem;
+    color:var(--muted);
+  }
+
   .radio-group{
+    position:relative;
     display:flex;
     flex-direction:column;
     gap:10px;
-    margin-bottom:22px;
+    margin-bottom:24px;
   }
   .radio-option input{display:none}
   .radio-option label{
@@ -120,69 +148,103 @@
     align-items:center;
     gap:14px;
     padding:14px 22px;
-    border-radius:999px;
+    border-radius:18px;
     cursor:pointer;
-    color:var(--text);
-    font-size:1.05rem;
-    transition:.2s;
+    color:#cfd5ec;
+    font-size:1.02rem;
+    border:1px solid transparent;
+    background:rgba(255,255,255,.025);
+    transition:all .2s ease;
     user-select:none;
   }
   .radio-option label:hover{
-    background:rgba(255,255,255,.06);
+    background:rgba(255,255,255,.07);
+    border-color:rgba(91,140,255,.25);
   }
   .radio-option input:checked + label{
-    background:rgba(255,255,255,.16);
-    font-weight:600;
+    background:linear-gradient(90deg, rgba(91,140,255,.24), rgba(124,92,255,.18));
+    border-color:rgba(124,92,255,.55);
     color:#fff;
+    font-weight:600;
+    box-shadow:0 8px 24px rgba(91,140,255,.18);
   }
   .tag-icon{
-    width:22px;height:22px;flex-shrink:0;stroke:#cbd2ea;fill:none;
+    width:22px;height:22px;flex-shrink:0;
+    stroke:#9aa3c0;fill:none;
     stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    transition:stroke .2s;
   }
-  .radio-option input:checked + label .tag-icon{
-    stroke:#fff;
-  }
+  .radio-option input:checked + label .tag-icon{stroke:#fff}
 
-  .field{margin-bottom:16px}
+  .field{position:relative;margin-bottom:18px}
   .field label{
-    display:block;font-size:.88rem;color:var(--muted);
-    margin-bottom:6px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:.88rem;
+    color:var(--muted);
+    margin-bottom:7px;
   }
   .field input,
   .field textarea{
     width:100%;
-    background:var(--bg);
+    background:#111526;
     border:1px solid var(--border);
-    border-radius:10px;
-    padding:12px 14px;
+    border-radius:14px;
+    padding:14px 16px;
     color:var(--text);
-    font-size:.95rem;
+    font-size:.96rem;
     font-family:inherit;
     outline:none;
     transition:.2s;
   }
+  .field input::placeholder,
+  .field textarea::placeholder{color:#6c7598}
   .field input:focus,
   .field textarea:focus{
     border-color:var(--accent);
-    box-shadow:0 0 0 3px rgba(91,140,255,.18);
+    box-shadow:0 0 0 4px rgba(91,140,255,.16);
   }
-  .field textarea{resize:vertical;min-height:120px}
+  .field textarea{resize:vertical;min-height:130px}
+  .char-count{font-size:.78rem;color:#6c7598}
 
   .form-status{
-    margin-top:14px;
+    display:none;
+    margin-top:16px;
+    padding:13px 16px;
+    border-radius:12px;
     font-size:.92rem;
-    min-height:22px;
+    line-height:1.4;
   }
-  .form-status.ok{color:var(--green)}
-  .form-status.err{color:#ff6b7a}
+  .form-status.show{display:block}
+  .form-status.ok{
+    color:var(--green);
+    background:rgba(61,220,151,.1);
+    border:1px solid rgba(61,220,151,.3);
+  }
+  .form-status.err{
+    color:var(--red);
+    background:rgba(255,107,129,.1);
+    border:1px solid rgba(255,107,129,.3);
+  }
+  .form-status.info{
+    color:#a9c0ff;
+    background:rgba(91,140,255,.1);
+    border:1px solid rgba(91,140,255,.3);
+  }
+
+  .btn-submit{width:100%;margin-top:6px}
+  .btn-submit.loading svg{animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
   .mail-fallback{
     text-align:center;
-    margin-top:14px;
+    margin-top:16px;
     font-size:.85rem;
     color:var(--muted);
   }
   .mail-fallback a{color:var(--accent);text-decoration:none}
+  .mail-fallback a:hover{text-decoration:underline}
 
   footer{
     margin-top:60px;text-align:center;
@@ -203,7 +265,7 @@
   <section class="hero">
     <div class="apk-name">📦 Все учебники BY v2.5.1.apk</div>
     <div class="apk-meta">Размер APK: 70,8 МиБ · Универсальный (arm64-v8a / armeabi-v7a / x86_64)</div>
-    <!-- ЗАМЕНИТЕ href на ссылку из GitHub Releases или имя файла в репозитории -->
+    <!-- Если APK загружен через GitHub Releases, замените href на прямую ссылку релиза -->
     <a class="btn" href="Все%20учебники%20BY%20v2.5.1.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -266,62 +328,76 @@
     <div class="card"><h3>🌐 Интернет</h3><p>Не нужен для чтения · Нужен только для скачивания книг</p></div>
   </div>
 
-  <!-- ===== ФОРМА ОТЗЫВА ===== -->
+  <!-- ===== ФОРМА ОБРАТНОЙ СВЯЗИ ===== -->
   <h2>Обратная связь</h2>
-  <div class="feedback-box">
-    <form id="feedbackForm">
-      <div class="radio-group">
-        <div class="radio-option">
-          <input type="radio" id="cat-other" name="category" value="Другое">
-          <label for="cat-other">
-            <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
-            Другое
-          </label>
+  <div class="feedback-wrapper">
+    <div class="feedback-box">
+      <div class="form-header">
+        <h3>Написать разработчику</h3>
+        <p>Выберите тип обращения и опишите ситуацию — письмо придёт напрямую на почту.</p>
+      </div>
+
+      <form id="feedbackForm" novalidate>
+        <!-- Скрытый ключ Web3Forms (можно задать и через JS-константу) -->
+        <input type="hidden" name="access_key" id="accessKeyInput" value="">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="cat-other" name="category" value="Другое">
+            <label for="cat-other">
+              <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
+              Другое
+            </label>
+          </div>
+
+          <div class="radio-option">
+            <input type="radio" id="cat-complaint" name="category" value="Жалобы">
+            <label for="cat-complaint">
+              <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
+              Жалобы
+            </label>
+          </div>
+
+          <div class="radio-option">
+            <input type="radio" id="cat-suggestion" name="category" value="Предложения" checked>
+            <label for="cat-suggestion">
+              <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
+              Предложения
+            </label>
+          </div>
         </div>
 
-        <div class="radio-option">
-          <input type="radio" id="cat-complaint" name="category" value="Жалобы">
-          <label for="cat-complaint">
-            <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
-            Жалобы
+        <div class="field">
+          <label for="contact">
+            <span>Имя или контакт <span style="opacity:.6">(необязательно)</span></span>
           </label>
+          <input type="text" id="contact" name="contact" maxlength="80" placeholder="Например: Иван / @telegram">
         </div>
 
-        <div class="radio-option">
-          <input type="radio" id="cat-suggestion" name="category" value="Предложения" checked>
-          <label for="cat-suggestion">
-            <svg class="tag-icon" viewBox="0 0 24 24"><path d="M3 7h11l4 5-4 5H3z"/></svg>
-            Предложения
+        <div class="field">
+          <label for="message">
+            <span>Сообщение *</span>
+            <span class="char-count" id="charCount">0 / 1500</span>
           </label>
+          <textarea id="message" name="message" maxlength="1500" required placeholder="Опишите проблему, ошибку или предложение..."></textarea>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="contact">Имя или контакт (необязательно)</label>
-        <input type="text" id="contact" name="contact" placeholder="Например: Иван / @telegram">
-      </div>
+        <button type="submit" class="btn btn-submit" id="submitBtn">
+          <svg id="btnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span id="btnText">Отправить отзыв</span>
+        </button>
 
-      <div class="field">
-        <label for="message">Сообщение *</label>
-        <textarea id="message" name="message" required placeholder="Опишите проблему или предложение..."></textarea>
-      </div>
+        <div class="form-status" id="formStatus"></div>
 
-      <!-- Антиспам-ловушка для FormSubmit -->
-      <input type="text" name="_honey" style="display:none">
-
-      <button type="submit" class="btn" id="submitBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="22" y1="2" x2="11" y2="13"/>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-        </svg>
-        Отправить отзыв
-      </button>
-
-      <div class="form-status" id="formStatus"></div>
-      <div class="mail-fallback">
-        Или напрямую: <a href="mailto:klimuknickbybrest2@gmail.com">klimuknickbybrest2@gmail.com</a>
-      </div>
-    </form>
+        <div class="mail-fallback">
+          Или напрямую на почту: <a href="mailto:klimuknickbybrest2@gmail.com">klimuknickbybrest2@gmail.com</a>
+        </div>
+      </form>
+    </div>
   </div>
 
   <footer>
@@ -331,58 +407,132 @@
 </div>
 
 <script>
+/* ============================================================
+   ⬇⬇⬇ 1. ВСТАВЬТЕ СЮДА ВАШ ACCESS KEY ОТ WEB3FORMS.COM ⬇⬇⬇
+   ============================================================ */
+const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
+
+/* ============================================================
+   2. СПИСОК КОРНЕЙ НЕЦЕНЗУРНОЙ ЛЕКСИКИ (можно дополнять)
+   ============================================================ */
+const PROFANITY_PATTERNS = [
+  /бля/i, /бляд/i, /сука/i, /суки/i, /сукой/i, /сучар/i,
+  /хуй/i, /хуя/i, /хуе/i, /хуи/i, /нахуй/i, /похуй/i, /нихуя/i,
+  /пизд/i,
+  /ебал/i, /ебат/i, /ебан/i, /ебет/i, /ебут/i, /ебок/i,
+  /заеб/i, /наеб/i, /поеб/i, /уеб/i, /выеб/i, /долбо[её]б/i,
+  /мудак/i, /мудил/i, /гандон/i, /гондон/i, /залуп/i, /манда/i,
+  /шлюх/i, /падл/i, /тварь/i, /дебил/i, /идиот/i, /кретин/i, /чмо/i
+];
+
+/* Приведение текста: нижний регистр, замена латинских двойников, удаление разделителей */
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .replace(/[aeyopcxkmthb]/g, ch => ({
+      a:'а', e:'е', y:'у', o:'о', p:'р', c:'с',
+      x:'х', k:'к', m:'м', t:'т', h:'н', b:'в'
+    }[ch] || ch))
+    .replace(/[\s\.\,\_\-\*\#\@\!\?\+\=\(\)\[\]\{\}\/\\\|]/g, '');
+}
+
+function containsProfanity(text) {
+  if (!text) return false;
+  const normalized = normalizeText(text);
+  // Убираем повторяющиеся буквы ("бляяя", "сууука")
+  const collapsed = normalized.replace(/(.)\1{2,}/g, '$1$1');
+  return PROFANITY_PATTERNS.some(re => re.test(normalized) || re.test(collapsed));
+}
+
+/* ============================================================
+   3. ЛОГИКА ФОРМЫ
+   ============================================================ */
 const form = document.getElementById('feedbackForm');
 const statusEl = document.getElementById('formStatus');
 const submitBtn = document.getElementById('submitBtn');
+const btnText = document.getElementById('btnText');
+const contactInput = document.getElementById('contact');
+const messageInput = document.getElementById('message');
+const charCount = document.getElementById('charCount');
+
+// Подставляем ключ из константы в скрытое поле
+document.getElementById('accessKeyInput').value = WEB3FORMS_ACCESS_KEY;
+
+// Счётчик символов
+messageInput.addEventListener('input', () => {
+  charCount.textContent = `${messageInput.value.length} / 1500`;
+});
+
+function showStatus(text, type = 'info') {
+  statusEl.textContent = text;
+  statusEl.className = `form-status show ${type}`;
+}
+
+function clearStatus() {
+  statusEl.className = 'form-status';
+  statusEl.textContent = '';
+}
+
+function setLoading(isLoading) {
+  submitBtn.disabled = isLoading;
+  submitBtn.classList.toggle('loading', isLoading);
+  btnText.textContent = isLoading ? 'Отправляем...' : 'Отправить отзыв';
+}
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  clearStatus();
 
   const category = form.querySelector('input[name="category"]:checked').value;
-  const contact = form.querySelector('#contact').value.trim();
-  const message = form.querySelector('#message').value.trim();
+  const contact = contactInput.value.trim();
+  const message = messageInput.value.trim();
 
   if (!message) {
-    statusEl.textContent = 'Пожалуйста, напишите сообщение.';
-    statusEl.className = 'form-status err';
+    showStatus('Пожалуйста, напишите текст сообщения.', 'err');
+    messageInput.focus();
     return;
   }
 
-  submitBtn.disabled = true;
-  statusEl.textContent = 'Отправляем...';
-  statusEl.className = 'form-status';
+  // Фильтр нецензурной лексики в имени и сообщении
+  if (containsProfanity(contact) || containsProfanity(message)) {
+    showStatus('❌ Сообщение содержит недопустимые слова или оскорбления. Пожалуйста, измените текст и попробуйте снова.', 'err');
+    return;
+  }
+
+  // Проверка, что ключ Web3Forms вставлен
+  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes('ВСТАВЬТЕ_СЮДА')) {
+    showStatus('⚠️ Форма ещё не активирована: вставьте Access Key от web3forms.com в код страницы. Пока можно написать напрямую на почту.', 'info');
+    return;
+  }
+
+  setLoading(true);
 
   try {
-    const response = await fetch('https://formsubmit.co/ajax/klimuknickbybrest2@gmail.com', {
+    const formData = new FormData(form);
+    formData.set('subject', `Отзыв с сайта [${category}]`);
+    formData.set('category', category);
+
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: `Отзыв с сайта: ${category}`,
-        _template: 'table',
-        "Категория": category,
-        "Контакт": contact || "Не указан",
-        "Сообщение": message
-      })
+      body: formData
     });
 
     const result = await response.json();
 
-    if (response.ok && result.success === "true") {
-      statusEl.textContent = '✅ Спасибо! Отзыв успешно отправлен.';
-      statusEl.className = 'form-status ok';
-      form.querySelector('#contact').value = '';
-      form.querySelector('#message').value = '';
+    if (response.ok && result.success) {
+      showStatus('✅ Спасибо! Ваш отзыв успешно отправлен разработчику.', 'ok');
+      contactInput.value = '';
+      messageInput.value = '';
+      charCount.textContent = '0 / 1500';
+      document.getElementById('cat-suggestion').checked = true;
     } else {
-      throw new Error(result.message || 'Ошибка отправки');
+      throw new Error(result.message || 'Ошибка сервиса');
     }
   } catch (err) {
-    statusEl.textContent = '❌ Не удалось отправить. Попробуйте ещё раз или напишите на почту напрямую.';
-    statusEl.className = 'form-status err';
+    console.error(err);
+    showStatus('❌ Не удалось отправить отзыв. Проверьте интернет или напишите на klimuknickbybrest2@gmail.com напрямую.', 'err');
   } finally {
-    submitBtn.disabled = false;
+    setLoading(false);
   }
 });
 </script>
