@@ -62,6 +62,11 @@
     display:inline-block;margin-top:16px;font-size:.85rem;color:var(--green);
     background:rgba(61,220,151,.12);padding:4px 12px;border-radius:999px;
   }
+  .fallback-link{
+    display:block;margin-top:12px;font-size:.85rem;color:var(--muted);
+    text-decoration:none;
+  }
+  .fallback-link:hover{color:var(--accent);text-decoration:underline}
 
   h2{
     font-size:1.5rem;margin:40px 0 18px;padding-left:12px;
@@ -176,6 +181,7 @@
 
   footer{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -187,10 +193,12 @@
 
   <!-- ГЕРОЙ-БЛОК С КНОПКОЙ -->
   <section class="hero">
-    <div class="apk-name">📦 All_books_BY_v2.6.0.apk</div>
+    <div class="apk-name">📦 All_books_BY.apk (v2.6.0)</div>
     <div class="apk-meta">Размер APK: 70,8 МБ · Универсальный (arm64-v8a / armeabi-v7a / x86_64)</div>
 
-    <a class="btn" id="downloadBtn" href="#" rel="noopener">
+    <a class="btn" id="downloadBtn"
+       href="https://github.com/Nick524267/-BY-DOWNLOAD/releases/download/Newest/All_books_BY.apk"
+       rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -198,6 +206,13 @@
       </svg>
       Скачать APK
     </a>
+
+    <a class="fallback-link"
+       href="https://github.com/Nick524267/-BY-DOWNLOAD/releases"
+       target="_blank" rel="noopener">
+      Открыть страницу релизов на GitHub →
+    </a>
+
     <div><span class="badge">✓ Версия 2.6.0</span></div>
   </section>
 
@@ -323,30 +338,58 @@
     </div>
   </div>
 
+  <!-- ===== ФУТЕР С ЛИЦЕНЗИЕЙ ===== -->
   <footer>
     <p>© Все учебники BY · v2.6.0 · <em>Проверка на реальном устройстве не выполнялась</em></p>
+    <p style="margin-top:10px">
+      <a href="#" id="eulaLink">Лицензионное соглашение (EULA)</a> ·
+      <a href="https://github.com/Nick524267/-BY-DOWNLOAD/blob/main/LICENSE"
+         target="_blank" rel="noopener">MIT License</a>
+    </p>
   </footer>
+
+  <!-- Скрытое модальное окно EULA -->
+  <div id="eulaModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;padding:20px;overflow-y:auto;">
+    <div style="max-width:720px;margin:40px auto;background:#171b2e;border:1px solid #2a3150;border-radius:20px;padding:28px;color:#e6e8f2;line-height:1.6;">
+      <h3 style="margin-bottom:14px;color:#5b8cff;font-size:1.25rem;">Лицензионное соглашение (EULA)</h3>
+      <p style="color:#cfd5ec;font-size:.93rem;margin-bottom:10px;">
+        Приложение <strong>Все учебники BY</strong> предоставляется бесплатно для личного некоммерческого использования «как есть» (AS IS), без каких-либо гарантий.
+      </p>
+      <p style="color:#cfd5ec;font-size:.93rem;margin-bottom:10px;">
+        Запрещается перепродажа APK, распространение изменённых или вредоносных сборок, а также удаление сведений об авторе.
+      </p>
+      <p style="color:#cfd5ec;font-size:.93rem;margin-bottom:18px;">
+        Учебные материалы (PDF, обложки, иллюстрации) принадлежат их соответствующим правообладателям. Автор приложения не заявляет прав на сами учебники.
+      </p>
+      <p style="color:#9aa3c0;font-size:.9rem;margin-bottom:22px;">
+        Полный текст EULA находится в файле <code>EULA.md</code> в репозитории:
+        <a href="https://github.com/Nick524267/-BY-DOWNLOAD/blob/main/EULA.md"
+           target="_blank" rel="noopener" style="color:#5b8cff;">открыть на GitHub</a>.
+      </p>
+      <button type="button" id="closeEula"
+              style="background:linear-gradient(90deg,#5b8cff,#7c5cff);color:#fff;border:none;border-radius:10px;padding:12px 24px;font-weight:600;cursor:pointer;">
+        Закрыть
+      </button>
+    </div>
+  </div>
 
 </div>
 
 <script>
 /* ============================================================
-   1. НАСТРОЙКА ССЫЛКИ НА APK
+   1. МОДАЛЬНОЕ ОКНО EULA
    ============================================================ */
-const GITHUB_USER = "nick524267";
-const APK_FILENAME = "All_books_BY_v2.6.0.apk";
-
-// Имя репозитория определяется автоматически из адреса GitHub Pages:
-// https://nick524267.github.io/ИМЯ_РЕПОЗИТОРИЯ/
-// Если сайт открыт в корне (nick524267.github.io) или локально — можно указать вручную:
-const MANUAL_REPO_NAME = "";
-
-const pathSegment = window.location.pathname.split('/').filter(Boolean)[0];
-const repoName = MANUAL_REPO_NAME || pathSegment || `${GITHUB_USER}.github.io`;
-
-const downloadUrl = `https://github.com/${GITHUB_USER}/${repoName}/releases/latest/download/${APK_FILENAME}`;
-const downloadBtn = document.getElementById('downloadBtn');
-downloadBtn.href = downloadUrl;
+const eulaModal = document.getElementById('eulaModal');
+document.getElementById('eulaLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  eulaModal.style.display = 'block';
+});
+document.getElementById('closeEula').addEventListener('click', () => {
+  eulaModal.style.display = 'none';
+});
+eulaModal.addEventListener('click', (e) => {
+  if (e.target === eulaModal) eulaModal.style.display = 'none';
+});
 
 /* ============================================================
    2. ACCESS KEY ОТ WEB3FORMS.COM
@@ -354,7 +397,7 @@ downloadBtn.href = downloadUrl;
 const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
 
 /* ============================================================
-   3. СПИСОК КОРНЕЙ НЕЦЕНЗУРНОЙ ЛЕКСИКИ
+   3. ФИЛЬТР НЕЦЕНЗУРНОЙ ЛЕКСИКИ
    ============================================================ */
 const PROFANITY_PATTERNS = [
   /бля/i, /бляд/i, /сука/i, /суки/i, /сукой/i, /сучар/i,
