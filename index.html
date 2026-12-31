@@ -392,9 +392,9 @@ eulaModal.addEventListener('click', (e) => {
 });
 
 /* ============================================================
-   2. ACCESS KEY ОТ WEB3FORMS.COM
+   2. ACCESS KEY ОТ WEB3FORMS.COM (ВАШ КЛЮЧ ВСТАВЛЕН)
    ============================================================ */
-const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
+const WEB3FORMS_ACCESS_KEY = "04cd29e0-78cc-4349-b936-2f5707a71295";
 
 /* ============================================================
    3. ФИЛЬТР НЕЦЕНЗУРНОЙ ЛЕКСИКИ
@@ -475,11 +475,6 @@ form.addEventListener('submit', async (e) => {
 
   if (containsProfanity(contact) || containsProfanity(message)) {
     showStatus('❌ Сообщение содержит недопустимые слова или оскорбления. Пожалуйста, измените текст и попробуйте снова.', 'err');
-    return;
-  }
-
-  if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes('ВСТАВЬТЕ_СЮДА')) {
-    showStatus('⚠️ Форма ещё не активирована: вставьте Access Key от web3forms.com в код страницы. Пока можно написать напрямую на почту.', 'info');
     return;
   }
 
