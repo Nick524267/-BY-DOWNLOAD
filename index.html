@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Все учебники BY v2.5.1 — Скачать APK</title>
+<title>Все учебники BY v2.6.0 — Скачать APK</title>
 <style>
   :root{
     --bg:#0f1220;
@@ -187,12 +187,10 @@
 
   <!-- ГЕРОЙ-БЛОК С КНОПКОЙ -->
   <section class="hero">
-    <div class="apk-name">📦 Все учебники BY v2.5.1.apk</div>
+    <div class="apk-name">📦 All_books_BY_v2.6.0.apk</div>
     <div class="apk-meta">Размер APK: 70,8 МБ · Универсальный (arm64-v8a / armeabi-v7a / x86_64)</div>
 
-    <!-- ⬇⬇⬇ ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ПРЯМУЮ ССЫЛКУ ИЗ GITHUB RELEASES ⬇⬇⬇ -->
-    <a class="btn" id="downloadBtn"
-       href="https://github.com/nick524267/ИМЯ_РЕПОЗИТОРИЯ/releases/download/v2.5.1/ИМЯ_ФАЙЛА.apk">
+    <a class="btn" id="downloadBtn" href="#" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -200,7 +198,7 @@
       </svg>
       Скачать APK
     </a>
-    <div><span class="badge">✓ Версия 2.5.1</span></div>
+    <div><span class="badge">✓ Версия 2.6.0</span></div>
   </section>
 
   <!-- ХАРАКТЕРИСТИКИ УСТРОЙСТВА -->
@@ -326,27 +324,34 @@
   </div>
 
   <footer>
-    <p>© Все учебники BY · v2.5.1 · <em>Проверка на реальном устройстве не выполнялась</em></p>
+    <p>© Все учебники BY · v2.6.0 · <em>Проверка на реальном устройстве не выполнялась</em></p>
   </footer>
 
 </div>
 
 <script>
 /* ============================================================
-   1. ВСТАВЬТЕ СЮДА ВАШ ACCESS KEY ОТ WEB3FORMS.COM
+   1. НАСТРОЙКА ССЫЛКИ НА APK
    ============================================================ */
-const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
+const GITHUB_USER = "nick524267";
+const APK_FILENAME = "All_books_BY_v2.6.0.apk";
+
+// Имя репозитория определяется автоматически из адреса GitHub Pages:
+// https://nick524267.github.io/ИМЯ_РЕПОЗИТОРИЯ/
+// Если сайт открыт в корне (nick524267.github.io) или локально — можно указать вручную:
+const MANUAL_REPO_NAME = "";
+
+const pathSegment = window.location.pathname.split('/').filter(Boolean)[0];
+const repoName = MANUAL_REPO_NAME || pathSegment || `${GITHUB_USER}.github.io`;
+
+const downloadUrl = `https://github.com/${GITHUB_USER}/${repoName}/releases/latest/download/${APK_FILENAME}`;
+const downloadBtn = document.getElementById('downloadBtn');
+downloadBtn.href = downloadUrl;
 
 /* ============================================================
-   2. ПРОВЕРКА ССЫЛКИ СКАЧИВАНИЯ (чтобы не было 404)
+   2. ACCESS KEY ОТ WEB3FORMS.COM
    ============================================================ */
-const downloadBtn = document.getElementById('downloadBtn');
-downloadBtn.addEventListener('click', (e) => {
-  if (downloadBtn.href.includes('ИМЯ_РЕПОЗИТОРИЯ') || downloadBtn.href.includes('ИМЯ_ФАЙЛА')) {
-    e.preventDefault();
-    alert('Ссылка на скачивание ещё не настроена.\nЗамените href у кнопки на ссылку из GitHub Releases.');
-  }
-});
+const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
 
 /* ============================================================
    3. СПИСОК КОРНЕЙ НЕЦЕНЗУРНОЙ ЛЕКСИКИ
