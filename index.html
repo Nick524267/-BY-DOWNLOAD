@@ -36,7 +36,6 @@
     color:transparent;
     margin-bottom:8px;
   }
-  .subtitle{color:var(--muted);font-size:1rem}
 
   .hero{
     background:linear-gradient(135deg,var(--card),var(--card2));
@@ -100,11 +99,8 @@
   .notes li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
   .notes strong{color:var(--text)}
 
-  /* ===== ОБНОВЛЁННАЯ ФОРМА ОТЗЫВА ===== */
-  .feedback-wrapper{
-    max-width:680px;
-    margin:0 auto;
-  }
+  /* ===== ФОРМА ОТЗЫВА ===== */
+  .feedback-wrapper{max-width:680px;margin:0 auto}
   .feedback-box{
     position:relative;
     background:linear-gradient(150deg, rgba(30,35,56,.95), rgba(23,27,46,.98));
@@ -116,140 +112,69 @@
   }
   .feedback-box::before{
     content:"";
-    position:absolute;
-    inset:-1px;
+    position:absolute;inset:-1px;
     background:radial-gradient(500px 180px at 50% 0%, rgba(91,140,255,.18), transparent 70%);
     pointer-events:none;
   }
-  .form-header{
-    position:relative;
-    margin-bottom:22px;
-  }
-  .form-header h3{
-    font-size:1.2rem;
-    margin-bottom:4px;
-    color:#fff;
-  }
-  .form-header p{
-    font-size:.9rem;
-    color:var(--muted);
-  }
+  .form-header{position:relative;margin-bottom:22px}
+  .form-header h3{font-size:1.2rem;margin-bottom:4px;color:#fff}
+  .form-header p{font-size:.9rem;color:var(--muted)}
 
-  .radio-group{
-    position:relative;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-bottom:24px;
-  }
+  .radio-group{position:relative;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
   .radio-option input{display:none}
   .radio-option label{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    padding:14px 22px;
-    border-radius:18px;
-    cursor:pointer;
-    color:#cfd5ec;
-    font-size:1.02rem;
-    border:1px solid transparent;
-    background:rgba(255,255,255,.025);
-    transition:all .2s ease;
-    user-select:none;
+    display:flex;align-items:center;gap:14px;padding:14px 22px;
+    border-radius:18px;cursor:pointer;color:#cfd5ec;font-size:1.02rem;
+    border:1px solid transparent;background:rgba(255,255,255,.025);
+    transition:all .2s ease;user-select:none;
   }
-  .radio-option label:hover{
-    background:rgba(255,255,255,.07);
-    border-color:rgba(91,140,255,.25);
-  }
+  .radio-option label:hover{background:rgba(255,255,255,.07);border-color:rgba(91,140,255,.25)}
   .radio-option input:checked + label{
     background:linear-gradient(90deg, rgba(91,140,255,.24), rgba(124,92,255,.18));
-    border-color:rgba(124,92,255,.55);
-    color:#fff;
-    font-weight:600;
+    border-color:rgba(124,92,255,.55);color:#fff;font-weight:600;
     box-shadow:0 8px 24px rgba(91,140,255,.18);
   }
   .tag-icon{
-    width:22px;height:22px;flex-shrink:0;
-    stroke:#9aa3c0;fill:none;
-    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-    transition:stroke .2s;
+    width:22px;height:22px;flex-shrink:0;stroke:#9aa3c0;fill:none;
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s;
   }
   .radio-option input:checked + label .tag-icon{stroke:#fff}
 
   .field{position:relative;margin-bottom:18px}
   .field label{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size:.88rem;
-    color:var(--muted);
-    margin-bottom:7px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.88rem;color:var(--muted);margin-bottom:7px;
   }
-  .field input,
-  .field textarea{
-    width:100%;
-    background:#111526;
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:14px 16px;
-    color:var(--text);
-    font-size:.96rem;
-    font-family:inherit;
-    outline:none;
-    transition:.2s;
+  .field input,.field textarea{
+    width:100%;background:#111526;border:1px solid var(--border);
+    border-radius:14px;padding:14px 16px;color:var(--text);
+    font-size:.96rem;font-family:inherit;outline:none;transition:.2s;
   }
-  .field input::placeholder,
-  .field textarea::placeholder{color:#6c7598}
-  .field input:focus,
-  .field textarea:focus{
-    border-color:var(--accent);
-    box-shadow:0 0 0 4px rgba(91,140,255,.16);
+  .field input::placeholder,.field textarea::placeholder{color:#6c7598}
+  .field input:focus,.field textarea:focus{
+    border-color:var(--accent);box-shadow:0 0 0 4px rgba(91,140,255,.16);
   }
   .field textarea{resize:vertical;min-height:130px}
   .char-count{font-size:.78rem;color:#6c7598}
 
   .form-status{
-    display:none;
-    margin-top:16px;
-    padding:13px 16px;
-    border-radius:12px;
-    font-size:.92rem;
-    line-height:1.4;
+    display:none;margin-top:16px;padding:13px 16px;border-radius:12px;
+    font-size:.92rem;line-height:1.4;
   }
   .form-status.show{display:block}
-  .form-status.ok{
-    color:var(--green);
-    background:rgba(61,220,151,.1);
-    border:1px solid rgba(61,220,151,.3);
-  }
-  .form-status.err{
-    color:var(--red);
-    background:rgba(255,107,129,.1);
-    border:1px solid rgba(255,107,129,.3);
-  }
-  .form-status.info{
-    color:#a9c0ff;
-    background:rgba(91,140,255,.1);
-    border:1px solid rgba(91,140,255,.3);
-  }
+  .form-status.ok{color:var(--green);background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3)}
+  .form-status.err{color:var(--red);background:rgba(255,107,129,.1);border:1px solid rgba(255,107,129,.3)}
+  .form-status.info{color:#a9c0ff;background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.3)}
 
   .btn-submit{width:100%;margin-top:6px}
   .btn-submit.loading svg{animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .mail-fallback{
-    text-align:center;
-    margin-top:16px;
-    font-size:.85rem;
-    color:var(--muted);
-  }
+  .mail-fallback{text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted)}
   .mail-fallback a{color:var(--accent);text-decoration:none}
   .mail-fallback a:hover{text-decoration:underline}
 
-  footer{
-    margin-top:60px;text-align:center;
-    color:var(--muted);font-size:.85rem;
-  }
+  footer{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
   footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
@@ -258,15 +183,16 @@
 
   <header>
     <h1>Все учебники BY</h1>
-    <p class="subtitle">Беларускія падручнікі — всегда под рукой</p>
   </header>
 
   <!-- ГЕРОЙ-БЛОК С КНОПКОЙ -->
   <section class="hero">
     <div class="apk-name">📦 Все учебники BY v2.5.1.apk</div>
-    <div class="apk-meta">Размер APK: 70,8 МиБ · Универсальный (arm64-v8a / armeabi-v7a / x86_64)</div>
-    <!-- Если APK загружен через GitHub Releases, замените href на прямую ссылку релиза -->
-    <a class="btn" href="https://github.com/Nick524267/-BY-DOWNLOAD/releases/download/Releases/BY.v2.5.1.apk" download>
+    <div class="apk-meta">Размер APK: 70,8 МБ · Универсальный (arm64-v8a / armeabi-v7a / x86_64)</div>
+
+    <!-- ⬇⬇⬇ ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ПРЯМУЮ ССЫЛКУ ИЗ GITHUB RELEASES ⬇⬇⬇ -->
+    <a class="btn" id="downloadBtn"
+       href="https://github.com/nick524267/ИМЯ_РЕПОЗИТОРИЯ/releases/download/v2.5.1/ИМЯ_ФАЙЛА.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -312,7 +238,7 @@
   <h2>Дополнительно о памяти и месте</h2>
   <div class="notes">
     <ul>
-      <li><strong>APK — 70,8 МиБ;</strong> после установки приложение занимает примерно <strong>90–130 МБ</strong>.</li>
+      <li><strong>APK — 70,8 МБ;</strong> после установки приложение занимает примерно <strong>90–130 МБ</strong>.</li>
       <li>Каждый скачанный учебник — отдельный <strong>PDF</strong> (обычно 5–150 МБ), обложка ~десятки–сотни КБ.</li>
       <li>Рисунки хранятся отдельными <strong>JSON-файлами</strong> — обычно единицы килобайт — несколько мегабайт на книгу.</li>
       <li>Для тяжёлых учебников на 200+ страниц с крупными иллюстрациями <strong>2 ГБ ОЗУ может быть тесновато</strong> — комфортно от 4 ГБ.</li>
@@ -338,7 +264,6 @@
       </div>
 
       <form id="feedbackForm" novalidate>
-        <!-- Скрытый ключ Web3Forms (можно задать и через JS-константу) -->
         <input type="hidden" name="access_key" id="accessKeyInput" value="">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
@@ -408,12 +333,23 @@
 
 <script>
 /* ============================================================
-   ⬇⬇⬇ 1. ВСТАВЬТЕ СЮДА ВАШ ACCESS KEY ОТ WEB3FORMS.COM ⬇⬇⬇
+   1. ВСТАВЬТЕ СЮДА ВАШ ACCESS KEY ОТ WEB3FORMS.COM
    ============================================================ */
-const WEB3FORMS_ACCESS_KEY = "04cd29e0-78cc-4349-b936-2f5707a71295";
+const WEB3FORMS_ACCESS_KEY = "ВСТАВЬТЕ_СЮДА_ВАШ_ACCESS_KEY";
 
 /* ============================================================
-   2. СПИСОК КОРНЕЙ НЕЦЕНЗУРНОЙ ЛЕКСИКИ (можно дополнять)
+   2. ПРОВЕРКА ССЫЛКИ СКАЧИВАНИЯ (чтобы не было 404)
+   ============================================================ */
+const downloadBtn = document.getElementById('downloadBtn');
+downloadBtn.addEventListener('click', (e) => {
+  if (downloadBtn.href.includes('ИМЯ_РЕПОЗИТОРИЯ') || downloadBtn.href.includes('ИМЯ_ФАЙЛА')) {
+    e.preventDefault();
+    alert('Ссылка на скачивание ещё не настроена.\nЗамените href у кнопки на ссылку из GitHub Releases.');
+  }
+});
+
+/* ============================================================
+   3. СПИСОК КОРНЕЙ НЕЦЕНЗУРНОЙ ЛЕКСИКИ
    ============================================================ */
 const PROFANITY_PATTERNS = [
   /бля/i, /бляд/i, /сука/i, /суки/i, /сукой/i, /сучар/i,
@@ -425,7 +361,6 @@ const PROFANITY_PATTERNS = [
   /шлюх/i, /падл/i, /тварь/i, /дебил/i, /идиот/i, /кретин/i, /чмо/i
 ];
 
-/* Приведение текста: нижний регистр, замена латинских двойников, удаление разделителей */
 function normalizeText(str) {
   return str
     .toLowerCase()
@@ -439,13 +374,12 @@ function normalizeText(str) {
 function containsProfanity(text) {
   if (!text) return false;
   const normalized = normalizeText(text);
-  // Убираем повторяющиеся буквы ("бляяя", "сууука")
   const collapsed = normalized.replace(/(.)\1{2,}/g, '$1$1');
   return PROFANITY_PATTERNS.some(re => re.test(normalized) || re.test(collapsed));
 }
 
 /* ============================================================
-   3. ЛОГИКА ФОРМЫ
+   4. ЛОГИКА ФОРМЫ
    ============================================================ */
 const form = document.getElementById('feedbackForm');
 const statusEl = document.getElementById('formStatus');
@@ -455,10 +389,8 @@ const contactInput = document.getElementById('contact');
 const messageInput = document.getElementById('message');
 const charCount = document.getElementById('charCount');
 
-// Подставляем ключ из константы в скрытое поле
 document.getElementById('accessKeyInput').value = WEB3FORMS_ACCESS_KEY;
 
-// Счётчик символов
 messageInput.addEventListener('input', () => {
   charCount.textContent = `${messageInput.value.length} / 1500`;
 });
@@ -493,13 +425,11 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  // Фильтр нецензурной лексики в имени и сообщении
   if (containsProfanity(contact) || containsProfanity(message)) {
     showStatus('❌ Сообщение содержит недопустимые слова или оскорбления. Пожалуйста, измените текст и попробуйте снова.', 'err');
     return;
   }
 
-  // Проверка, что ключ Web3Forms вставлен
   if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.includes('ВСТАВЬТЕ_СЮДА')) {
     showStatus('⚠️ Форма ещё не активирована: вставьте Access Key от web3forms.com в код страницы. Пока можно написать напрямую на почту.', 'info');
     return;
